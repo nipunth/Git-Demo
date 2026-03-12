@@ -35,19 +35,19 @@ public class CategoryServiceImpl implements CategoryService {
 		return this.modelMapper.map(saveCategory, CategoryDto.class);
 	}
 
-	@Override
-	public CategoryDto updateCategory(CategoryDto categoryDto, Integer categoryId) {
-		
-	Category cat= this.categoryRepo.findById(categoryId).orElseThrow(()-> new ResourceNotFoundException("Category","Categoryid",categoryId));
-	
-	cat.setCategoryTitle(categoryDto.getCategoryTitle());
-	cat.setCategoryDescription(categoryDto.getCategoryDescription());
-	Category updatedCat=this.categoryRepo.save(cat);
-	
-	return this.modelMapper.map(updatedCat, CategoryDto.class);
-	
-		
-	}
+//	@Override
+//	public CategoryDto updateCategory(CategoryDto categoryDto, Integer categoryId) {
+//		
+//	Category cat= this.categoryRepo.findById(categoryId).orElseThrow(()-> new ResourceNotFoundException("Category","Categoryid",categoryId));
+//	
+//	cat.setCategoryTitle(categoryDto.getCategoryTitle());
+//	cat.setCategoryDescription(categoryDto.getCategoryDescription());
+//	Category updatedCat=this.categoryRepo.save(cat);
+//	
+//	return this.modelMapper.map(updatedCat, CategoryDto.class);
+//	
+//		
+//	}
 
 	@Override
 	public void deleteCategory(Integer categoryId) {
@@ -79,6 +79,12 @@ public class CategoryServiceImpl implements CategoryService {
 		
 		return catDtos;
 		
+	}
+
+	@Override
+	public CategoryDto updateCategory(CategoryDto categoryDto, Integer categoryId) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

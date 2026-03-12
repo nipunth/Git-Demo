@@ -31,24 +31,24 @@ public class UserServiceImpl implements UserService {
 		return userToDto(savedUser);
 	}
 
-	@Override
-	public UserDto updateUser(UserDto userDto, Integer userId) {
-	
-		User user = this.userRepo.findById(userId).orElseThrow(()-> new ResourceNotFoundException("User","Id",userId));
-		user.setName(userDto.getName());
-		user.setEmail(userDto.getEmail());
-		user.setPassword(userDto.getPassword());
-		user.setId(userDto.getId());
-		user.setAbout(userDto.getAbout());
-		
-		User updatedUser=this.userRepo.save(user);
-		return userToDto(updatedUser);
+//	@Override
+//	public UserDto updateUser(UserDto userDto, Integer userId) {
+//	
+//		User user = this.userRepo.findById(userId).orElseThrow(()-> new ResourceNotFoundException("User","Id",userId));
+//		user.setName(userDto.getName());
+//		user.setEmail(userDto.getEmail());
+//		user.setPassword(userDto.getPassword());
+//		user.setId(userDto.getId());
+//		user.setAbout(userDto.getAbout());
+//		
+//		User updatedUser=this.userRepo.save(user);
+//		return userToDto(updatedUser);
 		
 		
 			
 		
 		
-	}
+	
 
 	@Override
 	public UserDto getUserById(Integer userId) {
@@ -100,6 +100,12 @@ public class UserServiceImpl implements UserService {
 		userDto.setAbout(user.getAbout());*/
 		
 		return userDto;
+	}
+
+	@Override
+	public UserDto updateUser(UserDto user, Integer userId) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
 

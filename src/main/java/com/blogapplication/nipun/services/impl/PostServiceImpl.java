@@ -42,26 +42,26 @@ public class PostServiceImpl implements PostService {
 		
 		Post post=this.modelMapper.map(postDto, Post.class);
 		
-		post.setImageName("default.png");
-		post.setAddedDate(new Date());
-		post.setUsers(user);
-		post.setCategory(category);
-		
+//		post.setImageName("default.png");
+//		post.setAddedDate(new Date());
+//		post.setUsers(user);
+//		post.setCategory(category);
+//		
 		Post newPost=this.postRepo.save(post);		
 		
 		return this.modelMapper.map(newPost, PostDto.class);
 	}
 
-	@Override
-	public PostDto updatePost(PostDto postDto, Integer postId) {
-		
-		Post post=this.postRepo.findById(postId).orElseThrow(()-> new ResourceNotFoundException("post", "postId", postId));
-		post.setContent(postDto.getContent());
-		post.setTitle(postDto.getTitle());
-		post.setImageName(postDto.getImageName());
-		Post updatedPost=this.postRepo.save(post);
-		return this.modelMapper.map(updatedPost, PostDto.class);
-	}
+//	@Override
+//	public PostDto updatePost(PostDto postDto, Integer postId) {
+//		
+//		Post post=this.postRepo.findById(postId).orElseThrow(()-> new ResourceNotFoundException("post", "postId", postId));
+////		post.setContent(postDto.getContent());
+////		post.setTitle(postDto.getTitle());
+////		post.setImageName(postDto.getImageName());
+////		Post updatedPost=this.postRepo.save(post);
+//		//return this.modelMapper.map(updatedPost, PostDto.class);
+//	}
 
 	@Override
 	public void deletePost(Integer postId) {
@@ -109,6 +109,12 @@ public class PostServiceImpl implements PostService {
 		List<Post> posts=this.postRepo.findByTitleContaining(keyword);
 		List<PostDto> postDtos=posts.stream().map((post)->this.modelMapper.map(post, PostDto.class)).collect(Collectors.toList());
 		return postDtos;
+	}
+
+	@Override
+	public PostDto updatePost(PostDto postDto, Integer postId) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

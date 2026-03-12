@@ -32,7 +32,7 @@ public class CommentServiceImpl implements CommentService {
 		
 		Comment comment= this.modelMapper.map(commentDto, Comment.class);
 		
-		comment.setPost(post);
+		//comment.setPost(post);
 		
 		Comment savedComment=this.commentRepo.save(comment);
 		

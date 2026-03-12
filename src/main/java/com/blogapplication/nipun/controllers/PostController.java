@@ -115,7 +115,7 @@ public class PostController {
 		
 		PostDto postDto=this.postService.getPostById(postId);		
 		String fileName=this.fileService.uploadImage(path,image);
-		postDto.setImageName(fileName);
+		//postDto.setImageName(fileName);
 		PostDto updatedPost=this.postService.updatePost(postDto, postId);
 		
 		return new ResponseEntity<PostDto>(updatedPost,HttpStatus.OK);
